@@ -2,7 +2,8 @@ name: 刷步数
 
 on:
   schedule:
-    - cron: '34 04,07,10,12,14,23 * * *'
+    # 错开整点高峰（分钟 52），降低 schedule 延迟/任务被丢弃的风险
+    - cron: '52 04,07,10,12,14,23 * * *'
   workflow_dispatch:
 
 jobs:
